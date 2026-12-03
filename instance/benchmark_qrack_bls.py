@@ -27,6 +27,8 @@ def natural_keys(text):
 if __name__ == "__main__":
     quality = int(sys.argv[1]) if len(sys.argv) > 1 else None
     repulsion_base = float(sys.argv[2]) if len(sys.argv) > 2 else None
+    bls_time = float(sys.argv[3]) if len(sys.argv) > 3 else 10.0
+    seed = float(sys.argv[4]) if len(sys.argv) > 4 else None
 
     # Get the file path
     all_file =sorted(glob.glob("G*/G*.txt"), key=natural_keys)
@@ -48,7 +50,8 @@ if __name__ == "__main__":
                 line_ct += 1
 
         start = time.perf_counter()
-        bitstring, cut_value, _, _ = spin_glass_solver_bls(G, quality=quality, repulsion_base=repulsion_base, is_spin_glass=False)
+        bitstring, cut_value, _, _ = spin_glass_solver_bls(G, quality=quality, repulsion_base=repulsion_base,
+                                                       is_spin_glass=False, bls_time_limit=bls_time, seed=seed)
         end = time.perf_counter()
 
         print(f"{all_file[i].split('/')[0]}: {end - start} seconds, {cut_value}, {bitstring}")
